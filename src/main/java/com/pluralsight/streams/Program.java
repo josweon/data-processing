@@ -10,19 +10,28 @@ public class Program {
 
     public static void main(String[] args) {
         loadGroup();
-        if (searchName("jaxen").isEmpty()) {
-            System.out.println("Didn't process");
-        } else
-            System.out.println("success");
-
-        searchName("jaxen").forEach(System.out::println);
+        System.out.println(getAverageAge());
+//        if (searchName("jaxen").isEmpty()) {
+//            System.out.println("Didn't process");
+//        } else
+//            System.out.println("success");
+//
+//        searchName("jaxen").forEach(System.out::println);
     }
 
     public static List<Person> searchName(String name) {
         return group.stream().filter(p -> p.getName().toLowerCase().contains(name)).toList();
     };
 
-    static public void loadGroup() {
+//    Replace the for loop in your average age calculation with stream methods.
+//    HINT: You will need to chain multiple methods together: i.e. map(), reduce()
+
+    public static double getAverageAge() {
+        double totalAge = group.stream().map(Person::getAge).reduce(0, (total, qty) -> total + qty);
+        return totalAge / group.size();
+    }
+
+    public static void loadGroup() {
         group.add(new Person("Vincent", "Snyder", 20));
         group.add(new Person("Jaxen", "Saunders", 21));
         group.add(new Person("Johnathan", "Proctor", 22));
@@ -34,4 +43,6 @@ public class Program {
         group.add(new Person("Baker", "Garrett", 27));
         group.add(new Person("Maryellan", "Todd", 28));
     }
+
+
 }
