@@ -3,6 +3,7 @@ package com.pluralsight.streams;
 import com.pluralsight.Person;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Program {
@@ -10,18 +11,26 @@ public class Program {
 
     public static void main(String[] args) {
         loadGroup();
-        System.out.println(getAverageAge());
+//        System.out.println(getAverageAge());
 //        if (searchName("jaxen").isEmpty()) {
 //            System.out.println("Didn't process");
 //        } else
 //            System.out.println("success");
 //
 //        searchName("jaxen").forEach(System.out::println);
+
+//      @todo:USE sorted() Display the age of the oldest person in the list.
+        int oldestPerson = group.stream().map(Person::getAge).sorted(Comparator.reverseOrder()).findFirst().orElse(0);
+        System.out.println(oldestPerson);
+
+//      @todo:USE map() and reduce() Display the age of the youngest person in the list.
+        int youngestPerson = group.stream().map(Person::getAge).reduce(Integer::min).orElse(0);
+        System.out.println(youngestPerson);
     }
 
     public static List<Person> searchName(String name) {
         return group.stream().filter(p -> p.getName().toLowerCase().contains(name)).toList();
-    };
+    }
 
 //    Replace the for loop in your average age calculation with stream methods.
 //    HINT: You will need to chain multiple methods together: i.e. map(), reduce()
@@ -44,6 +53,4 @@ public class Program {
         group.add(new Person("Baker", "Garrett", 27));
         group.add(new Person("Maryellan", "Todd", 28));
     }
-
-
 }
