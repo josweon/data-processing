@@ -27,8 +27,9 @@ public class Program {
 //    HINT: You will need to chain multiple methods together: i.e. map(), reduce()
 
     public static double getAverageAge() {
-        double totalAge = group.stream().map(Person::getAge).reduce(0, (total, qty) -> total + qty);
-        return totalAge / group.size();
+        // could use, double total = group.steam().map(Person::getAge).reduce(0, (total, qty) -> total + qty));
+        // then calculate the average: total / group.size()
+        return group.stream().mapToDouble(Person::getAge).average().orElse(0.0);
     }
 
     public static void loadGroup() {
